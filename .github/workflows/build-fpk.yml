@@ -73,6 +73,18 @@ jobs:
             dist/${{ steps.package.outputs.asset }}.sha256
           if-no-files-found: error
 
+      - name: Check release assets
+        if: github.event_name == 'release'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
+          ASSET_NAME: ${{ steps.package.outputs.asset }}
+        run: |
+          if gh release view "$RELEASE_TAG" --json assets --jq ".assets[].name" | grep -Fx "$ASSET_NAME"; then
+            echo "Release already contains $ASSET_NAME; refusing to replace a published package"
+            exit 1
+          fi
+
       - name: Attach assets to release
         if: github.event_name == 'release'
         env:
@@ -81,5 +93,4 @@ jobs:
         run: |
           gh release upload "$RELEASE_TAG" \
             "dist/${{ steps.package.outputs.asset }}" \
-            "dist/${{ steps.package.outputs.asset }}.sha256" \
-            --clobber
+            "dist/${{ steps.package.outputs.asset }}.sha256"
