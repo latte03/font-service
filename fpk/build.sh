@@ -4,7 +4,7 @@ set -euo pipefail
 HERE="$(cd "$(dirname "$0")" && pwd)"
 PRODUCT_DIR="$(cd "$HERE/.." && pwd)"
 APP_NAME=font-service
-VERSION=0.5.1
+VERSION=0.5.2
 ARCH=x86
 OUT="${1:-$PRODUCT_DIR/dist/$APP_NAME-$VERSION-$ARCH.fpk}"
 PYTHON="${PYTHON:-python3}"

@@ -1,6 +1,6 @@
 [project]
 name = "font-service"
-version = "0.5.1"
+version = "0.5.2"
 description = "飞牛字体服务：NAS 集中字体仓库，全局去重，环境变量接入"
 requires-python = ">=3.10"
 dependencies = [

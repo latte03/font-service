@@ -29,7 +29,7 @@ python -m venv .venv
 
 先运行 `cd frontend && npm ci && npm run build` 生成静态产物，再执行
 `bash fpk/build.sh`。脚本只打包 `requirements.txt`、`src/` 和 `LICENSE`，
-不会带入测试字体、日志、数据库或缓存；产物在 `dist/font-service-0.5.1-x86.fpk`。
+不会带入测试字体、日志、数据库或缓存；产物在 `dist/font-service-0.5.2-x86.fpk`。
 
 ## 一分钟概览
 
