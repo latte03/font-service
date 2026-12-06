@@ -1,0 +1,12 @@
+#!/bin/bash
+# 安装闸门：应用中心运行时必须在位。
+# manifest 里 install_dep_apps=python312 已要求应用中心先装依赖；
+# 走第三方源/手动安装时若依赖缺失，这里提前失败，别等到 install_callback 才炸。
+
+LOG="${TRIM_TEMP_LOGFILE:-/dev/null}"
+
+if [ ! -x /var/apps/python312/target/bin/python3 ]; then
+  echo "缺少运行时：/var/apps/python312/target/bin/python3 不存在或不可执行。请先在应用中心安装 Python 3.12（python312）" | tee -a "${LOG}" >&2
+  exit 1
+fi
+exit 0

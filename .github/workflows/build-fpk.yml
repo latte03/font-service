@@ -1,0 +1,85 @@
+name: Build fnOS FPK
+
+on:
+  workflow_dispatch:
+  release:
+    types: [published]
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Build web
+        working-directory: frontend
+        run: |
+          npm ci
+          npm run build
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+
+      - name: Test server
+        run: |
+          python -m pip install -e '.[dev]'
+          python -m pytest -q tests
+
+      - name: Install fnpack
+        env:
+          FNPACK_URL: https://static2.fnnas.com/fnpack/fnpack-1.2.3-linux-amd64
+          FNPACK_SHA256: 54b97fa7b70968c4d05c79840f5daeff508957d0bb2062fdb0376d00d9615c93
+        run: |
+          curl -fsSL --retry 3 --retry-delay 2 -o "$RUNNER_TEMP/fnpack" "$FNPACK_URL"
+          echo "$FNPACK_SHA256  $RUNNER_TEMP/fnpack" | sha256sum -c -
+          chmod +x "$RUNNER_TEMP/fnpack"
+          echo "$RUNNER_TEMP" >> "$GITHUB_PATH"
+
+      - name: Package fpk
+        id: package
+        env:
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
+        run: |
+          ./fpk/build.sh
+          version="$(sed -n 's/^version[[:space:]]*=[[:space:]]*//p' fpk/package/manifest | tr -d '[:space:]')"
+          asset="font-service-${version}-x86.fpk"
+          if [ -n "$RELEASE_TAG" ]; then
+            tag="${RELEASE_TAG#v}"
+            if [ "$tag" != "$version" ]; then
+              echo "release tag $RELEASE_TAG does not match manifest version $version" >&2
+              exit 1
+            fi
+          fi
+          (cd dist && sha256sum "$asset" > "$asset.sha256")
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "asset=$asset" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: font-service-${{ steps.package.outputs.version }}-x86-fpk
+          path: |
+            dist/${{ steps.package.outputs.asset }}
+            dist/${{ steps.package.outputs.asset }}.sha256
+          if-no-files-found: error
+
+      - name: Attach assets to release
+        if: github.event_name == 'release'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
+        run: |
+          gh release upload "$RELEASE_TAG" \
+            "dist/${{ steps.package.outputs.asset }}" \
+            "dist/${{ steps.package.outputs.asset }}.sha256" \
+            --clobber

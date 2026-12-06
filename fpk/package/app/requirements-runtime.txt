@@ -1,0 +1,8 @@
+# 运行期依赖（上游 = font-service 仓库的 requirements.txt，两者由依赖体检逐行比对）
+fastapi>=0.110
+uvicorn>=0.29
+fonttools>=4.50
+brotli>=1.1
+python-multipart>=0.0.9
+py7zr>=1.0
+rarfile>=4.0

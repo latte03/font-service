@@ -1,0 +1,30 @@
+[project]
+name = "font-service"
+version = "0.5.1"
+description = "飞牛字体服务：NAS 集中字体仓库，全局去重，环境变量接入"
+requires-python = ">=3.10"
+dependencies = [
+    "fastapi>=0.110",
+    "uvicorn>=0.29",
+    "fonttools>=4.50",
+    "brotli>=1.1",
+    "python-multipart>=0.0.9",
+    "py7zr>=1.0",
+    "rarfile>=4.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "httpx>=0.27"]
+
+[project.scripts]
+font-service = "font_service.main:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

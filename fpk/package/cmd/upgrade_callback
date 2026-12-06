@@ -1,0 +1,8 @@
+#!/bin/bash
+# 升级后：重跑 bootstrap。
+# 字体 blob 与 fonts.db 都在 @appdata（TRIM_PKGVAR），升级不动它们；
+# venv 也在 @appdata 里，python312 换大版本会让它失效，bootstrap 里有
+# "解释器跑不动就整个重建"的判定，这里直接复用。
+TRIM_APPDEST="${TRIM_APPDEST:-/var/apps/font-service/target}"
+bash "${TRIM_APPDEST}/bootstrap.sh"
+exit $?

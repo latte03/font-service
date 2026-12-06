@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.pyc
+data/
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+frontend/node_modules/
+pytest-of-*/
+.tmp-*/
+*.log
+tmp[0-9]*/

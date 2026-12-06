@@ -1,0 +1,142 @@
+@import "tailwindcss";
+
+/* beUI 语义 token（shadcn Tailwind-4 口径）——品牌蓝用飞牛拍板的 #2568ED */
+:root {
+  --background: oklch(99% 0 0);
+  --foreground: oklch(15% 0 0);
+  --card: oklch(97% 0 0);
+  --card-foreground: oklch(15% 0 0);
+  --popover: oklch(97% 0 0);
+  --popover-foreground: oklch(15% 0 0);
+  --primary: #2568ed;
+  --primary-foreground: #ffffff;
+  --secondary: oklch(94% 0 0);
+  --secondary-foreground: oklch(15% 0 0);
+  --muted: oklch(96% 0 0);
+  --muted-foreground: oklch(50% 0 0);
+  --accent: #eef3fe;
+  --accent-foreground: oklch(15% 0 0);
+  --destructive: #dc2626;
+  --destructive-foreground: #ffffff;
+  --success: #059669;
+  --warning: #d97706;
+  /* 卡片纸片按内容类型着色（目录卡 previews 与文件卡同色系）：
+     目录=品牌蓝、字体=青、压缩包=紫、图片=粉、文档=琥珀、代码=绿、其他=灰 */
+  --sheet-dir: #2568ed;
+  --sheet-font: #0d9488;
+  --sheet-archive: #7c3aed;
+  --sheet-image: #db2777;
+  --sheet-doc: #d97706;
+  --sheet-code: #059669;
+  --sheet-other: #64748b;
+  --border: oklch(15% 0 0 / 0.08);
+  --border-strong: oklch(15% 0 0 / 0.16);
+  --input: oklch(15% 0 0 / 0.12);
+  --ring: #2568ed;
+  --radius: 0.75rem;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #151515;
+    --foreground: oklch(96% 0 0);
+    --card: #1c1c1c;
+    --card-foreground: oklch(96% 0 0);
+    --popover: #1c1c1c;
+    --popover-foreground: oklch(96% 0 0);
+    --primary: #4d82f5;
+    --primary-foreground: #ffffff;
+    --secondary: #232323;
+    --secondary-foreground: oklch(96% 0 0);
+    --muted: #222222;
+    --muted-foreground: oklch(62% 0 0);
+    --accent: #1e2a42;
+    --accent-foreground: oklch(96% 0 0);
+    --destructive: #f87171;
+    --destructive-foreground: #151515;
+    --success: #34d399;
+    --warning: #fbbf24;
+    --sheet-dir: #4d82f5;
+    --sheet-font: #2dd4bf;
+    --sheet-archive: #a78bfa;
+    --sheet-image: #f472b6;
+    --sheet-doc: #fbbf24;
+    --sheet-code: #34d399;
+    --sheet-other: #94a3b8;
+    --border: rgb(255 255 255 / 0.08);
+    --border-strong: rgb(255 255 255 / 0.16);
+    --input: rgb(255 255 255 / 0.12);
+    --ring: #4d82f5;
+  }
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-sheet-dir: var(--sheet-dir);
+  --color-sheet-font: var(--sheet-font);
+  --color-sheet-archive: var(--sheet-archive);
+  --color-sheet-image: var(--sheet-image);
+  --color-sheet-doc: var(--sheet-doc);
+  --color-sheet-code: var(--sheet-code);
+  --color-sheet-other: var(--sheet-other);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius-base: var(--radius);
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: "Source Han Sans SC", "Noto Sans SC", "Microsoft YaHei",
+      system-ui, sans-serif;
+    font-size: 15px;
+  }
+}
+
+/* 动画红线口径：CSS keyframe 动画只用 transform 不用 opacity（截图管线伪影）；
+   beUI/Motion 的 JS 驱动动画结算后落 inline style，可用，保持 ≤300ms。 */
+
+/* 细滚动条（beUI 无滚动条组件）：目录树/内容区用 */
+.scroll-slim {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-strong) transparent;
+}
+.scroll-slim::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+.scroll-slim::-webkit-scrollbar-track {
+  background: transparent;
+}
+.scroll-slim::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+.scroll-slim::-webkit-scrollbar-thumb:hover {
+  background-color: var(--muted-foreground);
+}

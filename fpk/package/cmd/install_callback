@@ -1,0 +1,5 @@
+#!/bin/bash
+# 安装后：建 venv、装 Python 依赖。
+TRIM_APPDEST="${TRIM_APPDEST:-/var/apps/font-service/target}"
+bash "${TRIM_APPDEST}/bootstrap.sh"
+exit $?

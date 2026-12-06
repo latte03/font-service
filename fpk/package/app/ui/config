@@ -1,0 +1,24 @@
+{
+  ".url": {
+    "font-service.Gateway": {
+      "title": "飞牛字体服务",
+      "icon": "images/icon_{0}.png",
+      "type": "iframe",
+      "protocol": "",
+      "gatewayPrefix": "/app/font-service",
+      "gatewaySocket": "app.sock",
+      "url": "/app/font-service",
+      "allUsers": true
+    },
+    "font-service.Application": {
+      "title": "飞牛字体服务(端口直连)",
+      "icon": "images/icon_{0}.png",
+      "type": "url",
+      "protocol": "http",
+      "port": "9480",
+      "url": "/",
+      "allUsers": false,
+      "noDisplay": true
+    }
+  }
+}

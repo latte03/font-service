@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>授权回调 · 飞牛字体服务</title>
+    <style>
+      body { margin: 0; min-height: 100vh; display: grid; place-items: center;
+             font-family: "Source Han Sans SC", "Noto Sans SC", system-ui, sans-serif;
+             background: #151515; color: #e9e7e2; }
+      .card { background: #1c1c1c; border: 1px solid rgb(255 255 255 / 0.08);
+              border-radius: 16px; padding: 28px 32px; max-width: 400px; text-align: center; }
+      h1 { font-size: 17px; margin: 0 0 10px; }
+      p { font-size: 14px; line-height: 1.7; color: #b7bcc4; margin: 0; }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <h1>飞牛字体服务 · 目录授权</h1>
+      <p id="msg">正在处理授权结果…</p>
+    </div>
+    <script type="module" src="/src/callback.ts"></script>
+  </body>
+</html>

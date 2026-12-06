@@ -1,0 +1,23 @@
+[
+  {
+    "stepTitle": "运行参数",
+    "items": [
+      {
+        "type": "tips",
+        "helpText": "留空 = 不改动；提交后应用会重启一次。日志在 @appdata/font-service/info.log。"
+      },
+      {
+        "type": "password",
+        "field": "wizard_token",
+        "label": "写操作 token",
+        "helpText": "留空 = 不改动；填写则整体轮换 token（上传/删除/发布用，消费端需同步更新；当前值见 @appconf/font-service/token）"
+      },
+      {
+        "type": "text",
+        "field": "wizard_browse_roots",
+        "label": "浏览根白名单",
+        "helpText": "留空 = 不改动；冒号分隔的绝对路径。仅当应用无任何授权时作浏览范围兜底——正常以 应用内「选择授权目录」/设置页「授权目录」的系统授权为准"
+      }
+    ]
+  }
+]

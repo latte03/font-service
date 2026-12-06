@@ -1,0 +1,25 @@
+[
+  {
+    "stepTitle": "飞牛字体服务",
+    "items": [
+      {
+        "type": "tips",
+        "helpText": "装好后在 http://<NAS地址>:9480 管理字体（上传/预览/CSS 片段）。消费端接入：fpk 应用注入 FONT_SERVICE_URL=http://127.0.0.1:9480；Docker 容器内要用宿主地址 http://<NAS地址>:9480。"
+      },
+      {
+        "type": "password",
+        "field": "wizard_token",
+        "label": "写操作 token",
+        "initValue": "",
+        "helpText": "留空 = 自动生成随机值（落在 @appconf/font-service/token）；读与 CSS 不需要 token"
+      },
+      {
+        "type": "text",
+        "field": "wizard_browse_roots",
+        "label": "浏览根（字体管理）",
+        "initValue": "",
+        "helpText": "留空 = 默认 /vol1；多个目录用冒号分隔。此列表仅在应用尚无任何授权时兜底——正常请在装好后通过 应用内「选择授权目录」或 应用设置页「授权目录」完成授权（系统 ACL 为准）"
+      }
+    ]
+  }
+]

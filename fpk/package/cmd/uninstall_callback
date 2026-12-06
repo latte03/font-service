@@ -1,0 +1,5 @@
+#!/bin/bash
+# 卸载后：不在这里动数据。
+# 字体 blob 与 fonts.db 都在 @appdata/font-service 下，是否保留由应用中心卸载对话框
+# 决定（实测卸载默认保留 @appdata）；脚本再删一次只会造成"以为能留结果没留"的事故。
+exit 0

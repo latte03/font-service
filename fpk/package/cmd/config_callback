@@ -1,0 +1,17 @@
+#!/bin/bash
+# 应用设置页改动应用后：合并写 env（当前无向导字段，此步为结构保留）→ 重启生效。
+TRIM_APPDEST="${TRIM_APPDEST:-/var/apps/font-service/target}"
+if [ ! -r "${TRIM_APPDEST}/runtime.sh" ]; then
+  echo "runtime.sh 缺失：${TRIM_APPDEST}/runtime.sh" >&2
+  exit 1
+fi
+. "${TRIM_APPDEST}/runtime.sh"
+
+fr_set_token
+fr_write_env
+
+SELF_DIR="$(cd "$(dirname "$0")" && pwd)"
+bash "${SELF_DIR}/main" stop >>/dev/null 2>&1
+sleep 1
+bash "${SELF_DIR}/main" start >>/dev/null 2>&1
+exit 0

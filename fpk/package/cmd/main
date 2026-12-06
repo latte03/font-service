@@ -1,0 +1,113 @@
+#!/bin/bash
+# font-service 生命周期入口：start / stop / status（fnOS 应用中心调用）
+# pidfile + TERM→KILL 的口径沿用 fnpack 官方骨架。
+
+TRIM_APPDEST="${TRIM_APPDEST:-/var/apps/font-service/target}"
+if [ ! -r "${TRIM_APPDEST}/runtime.sh" ]; then
+  echo "runtime.sh 缺失：${TRIM_APPDEST}/runtime.sh" >&2
+  exit 1
+fi
+. "${TRIM_APPDEST}/runtime.sh"
+
+LOG_FILE="${FR_LOG}"
+PID_FILE="${TRIM_PKGVAR}/app.pid"
+
+log_msg() {
+  echo "$(date '+%Y-%m-%d %H:%M:%S') - $1" >>"${LOG_FILE}" 2>/dev/null
+}
+
+check_process() {
+  kill -0 "$1" 2>/dev/null
+}
+
+status() {
+  if [ -f "${PID_FILE}" ]; then
+    pid=$(head -n 1 "${PID_FILE}" | tr -d '[:space:]')
+    if [ -n "${pid}" ] && check_process "${pid}"; then
+      return 0
+    fi
+    rm -f "${PID_FILE}"
+  fi
+  return 1
+}
+
+ensure_ready() {
+  mkdir -p "${TRIM_PKGVAR}" "${TRIM_PKGETC}" 2>/dev/null
+  if [ ! -x "${FR_VENV_PY}" ]; then
+    log_msg "venv 缺失，执行 bootstrap"
+    bash "${TRIM_APPDEST}/bootstrap.sh" >>"${LOG_FILE}" 2>&1
+  fi
+}
+
+start_process() {
+  if status; then
+    return 0
+  fi
+  ensure_ready
+  fr_apply_env
+  rm -f "${TRIM_APPDEST}/app.sock" 2>/dev/null  # stale socket 会让 uvicorn bind 失败
+  log_msg "start font-service 0.0.0.0:${FR_PORT} data=${FR_DATA_DIR}"
+  (
+    exec "${FR_VENV_PY}" -m font_service
+  ) >>"${LOG_FILE}" 2>&1 &
+  printf "%s" "$!" >"${PID_FILE}"
+
+  # 起不来就别对应用中心谎报成功
+  sleep 3
+  if ! status; then
+    log_msg "启动失败：进程未存活，详见 ${LOG_FILE}"
+    return 1
+  fi
+  return 0
+}
+
+stop_process() {
+  log_msg "stop font-service"
+
+  if [ -r "${PID_FILE}" ]; then
+    pid=$(head -n 1 "${PID_FILE}" | tr -d '[:space:]')
+    log_msg "pid=${pid}"
+    if ! check_process "${pid}"; then
+      rm -f "${PID_FILE}"
+      return 0
+    fi
+
+    log_msg "send TERM to ${pid}"
+    kill -TERM "${pid}" 2>>"${LOG_FILE}"
+
+    count=0
+    while check_process "${pid}" && [ ${count} -lt 10 ]; do
+      sleep 1
+      count=$((count + 1))
+    done
+
+    if check_process "${pid}"; then
+      log_msg "send KILL to ${pid}"
+      kill -KILL "${pid}" 2>/dev/null
+      sleep 1
+    fi
+    rm -f "${PID_FILE}"
+  fi
+  return 0
+}
+
+case $1 in
+start)
+  start_process
+  exit $?
+  ;;
+stop)
+  stop_process
+  exit 0
+  ;;
+status)
+  if status; then
+    exit 0
+  else
+    exit 3
+  fi
+  ;;
+*)
+  exit 1
+  ;;
+esac

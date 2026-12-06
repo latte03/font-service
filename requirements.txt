@@ -1,0 +1,9 @@
+# 运行期依赖（与 pyproject.toml 的 [project.dependencies] 保持一致；
+# fpk 管线的依赖体检按平文本逐行比对本文件与 package/app/requirements-runtime.txt）
+fastapi>=0.110
+uvicorn>=0.29
+fonttools>=4.50
+brotli>=1.1
+python-multipart>=0.0.9
+py7zr>=1.0
+rarfile>=4.0

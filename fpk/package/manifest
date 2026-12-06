@@ -1,0 +1,17 @@
+appname               = font-service
+version               = 0.5.1
+display_name          = 飞牛字体服务
+desc                  = NAS 集中字体仓库：字体上传一次全局去重，消费端经 FONT_SERVICE_URL 或目录挂载引用
+platform              = x86
+source                = thirdparty
+maintainer            = latte03
+maintainer_url        = https://github.com/latte03/font-service
+distributor           = latte03
+distributor_url       = https://github.com/latte03/font-service
+desktop_uidir         = ui
+desktop_applaunchname = font-service.Gateway
+install_dep_apps      = python312
+service_port          = 9480
+micro_app             = true
+os_min_version        = 1.1.3100
+changelog             = 0.5.1：发布前净化打包载荷，只包含运行所需源码、前端产物、依赖清单与许可证；排除 QA 字体、日志、测试缓存和个人路径。
